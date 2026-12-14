@@ -1,0 +1,5 @@
+calib:
+  steer_scale: 0.725
+  steer_trim: -0.0065
+  speed_scale: 0.99
+  odom_scale: 1.0

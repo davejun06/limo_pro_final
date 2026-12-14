@@ -1,0 +1,6 @@
+image: duct.pgm
+resolution: 0.025
+origin: [-14.377295516070944, -3.2308605935563683, 0.0]
+negate: 0
+occupied_thresh: 0.65
+free_thresh: 0.196

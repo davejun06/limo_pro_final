@@ -1,0 +1,10 @@
+build/
+install/
+log/
+__pycache__/
+**/__pycache__/
+maps/
+bags/
+test/plansim/dbg*.py
+test/plansim/bad_qp.pkl
+test/plansim/tl.log

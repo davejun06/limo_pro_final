@@ -1,0 +1,49 @@
+
+name: limo_pro
+
+host:
+  user: wego
+  code_dir: /home/wego/Documents            # 공지: 코드는 ~/Documents 안에만
+  driver_image: null
+
+topics:
+  scan: /scan
+  odom: /odom                 # 바퀴 odom (드라이버 계산식 버그: 회전 시 가짜 linear.y·위치 오차 → 위치는 쓰지 말 것)
+  odom_filtered: /odometry/filtered   
+  imu: /imu
+  status: /limo_status
+  cmd: /limo/ack_cmd
+
+frames:
+  base: base_link
+  laser: laser_link
+  odom: odom
+
+command:
+  type: ackermann             # ackermann_msgs/AckermannDrive: speed(m/s), steering_angle(rad)
+  steer_max: 0.51
+  speed_max: 1.0
+
+vehicle:
+  wheelbase: 0.20
+  max_steer_center: 0.41      
+  track: 0.172                
+  length: 0.322               
+  width: 0.220                
+
+lidar:
+  # YDLIDAR Tmini Plus, 2026-11-04 /scan 실측
+  angle_min_deg: -110.0
+  angle_max_deg: 110.0
+  rate_hz: 10.0
+  points_approx: 248
+  range_min: 0.10            
+  range_max: 12.0
+  x_offset: 0.103             # (추정, URDF 오프셋이 이상해 실측 필요)
+  self_margin: 0.07            # 차체(vehicle 길이·폭) + 이 여유 안의 점 = 자기 몸체·바퀴 → 버림(시뮬 Pro ±101° 밖 바퀴가 옆 0.165 m까지 찍힘)
+
+calib:
+  steer_scale: 1.0            # 실제 조향 = 명령 × scale
+  steer_trim: 0.0             # 직진이 되도록 더하는 조향각 rad (+ = 좌)
+  speed_scale: 1.0            # 실제 속도 = 명령 × scale
+  odom_scale: 1.0             # 실제 속도 = odom 속도 × scale (바퀴 odom 오차)

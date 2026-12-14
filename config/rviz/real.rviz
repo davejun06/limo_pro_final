@@ -1,0 +1,211 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+    Help Height: 0
+  - Class: rviz_common/Views
+    Name: Views
+  - Class: rviz_common/Tool Properties
+    Name: Tool Properties
+Visualization Manager:
+  Class: ""
+  Displays:
+    # ── 바탕 ──────────────────────────────────────────────
+    - Class: rviz_default_plugins/Grid
+      Name: Grid 0.5m
+      Enabled: true
+      Cell Size: 0.5
+      Plane Cell Count: 60
+      Line Style:
+        Value: Lines
+      Color: 70; 110; 160
+      Alpha: 0.25
+      Reference Frame: <Fixed Frame>
+    - Class: rviz_default_plugins/Map
+      Name: Track Map
+      Enabled: true
+      Alpha: 0.85
+      Color Scheme: costmap
+      Draw Behind: true
+      Topic:
+        Value: /map
+        Depth: 1
+        Durability Policy: Transient Local
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+    # ── 경로 ──────────────────────────────────────────────
+    - Class: rviz_default_plugins/Path
+      Name: Global Path (raceline)
+      Enabled: true
+      Color: 190; 110; 255
+      Alpha: 0.9
+      Line Style: Billboards
+      Line Width: 0.04
+      Pose Style: None
+      Topic:
+        Value: /race/raceline
+        Depth: 1
+        Durability Policy: Transient Local
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+    - Class: rviz_default_plugins/Path
+      Name: Local Path (planner)
+      Enabled: true
+      Color: 255; 215; 0
+      Alpha: 1
+      Line Style: Billboards
+      Line Width: 0.09
+      Pose Style: None
+      Topic:
+        Value: /race/local_path
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+    - Class: rviz_default_plugins/Path
+      Name: Mapping Trail
+      Enabled: true
+      Color: 255; 120; 40
+      Alpha: 0.8
+      Line Style: Billboards
+      Line Width: 0.03
+      Pose Style: None
+      Topic:
+        Value: /mapping/trajectory
+        Depth: 1
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+    # ── 센서 ──────────────────────────────────────────────
+    - Class: rviz_default_plugins/LaserScan
+      Name: LiDAR (0.4 s trail)
+      Enabled: true
+      Color Transformer: FlatColor
+      Color: 0; 230; 255
+      Alpha: 0.9
+      Style: Spheres
+      Size (m): 0.035
+      Decay Time: 0.4
+      Queue Size: 10
+      Topic:
+        Value: /scan
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Best Effort
+    # ── 차 위치 ───────────────────────────────────────────
+    - Class: rviz_default_plugins/PoseWithCovariance
+      Name: Localizer (PF + spread)
+      Enabled: true
+      Shape: Arrow
+      Color: 0; 255; 160
+      Alpha: 1
+      Shaft Length: 0.3
+      Shaft Radius: 0.025
+      Head Length: 0.12
+      Head Radius: 0.06
+      Covariance:
+        Value: true
+        Position:
+          Value: true
+          Color: 0; 255; 160
+          Alpha: 0.3
+          Scale: 2
+        Orientation:
+          Value: true
+          Color: 0; 255; 160
+          Alpha: 0.4
+          Scale: 1
+          Frame: Local
+      Topic:
+        Value: /pf/pose
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+    - Class: rviz_default_plugins/Pose
+      Name: Car (controller)
+      Enabled: true
+      Shape: Arrow
+      Color: 255; 60; 90
+      Alpha: 1
+      Shaft Length: 0.5
+      Shaft Radius: 0.06
+      Head Length: 0.2
+      Head Radius: 0.14
+      Topic:
+        Value: /race/car_pose
+        Depth: 1
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+    - Class: rviz_default_plugins/TF
+      Name: Frames
+      Enabled: true
+      Show Names: true
+      Show Axes: true
+      Show Arrows: false
+      Marker Scale: 0.35
+      Frames:
+        All Enabled: false
+        map:
+          Value: true
+        odom:
+          Value: false
+        base_link:
+          Value: true
+        laser_link:
+          Value: true
+  Global Options:
+    Background Color: 14; 18; 30
+    Fixed Frame: map
+    Frame Rate: 30
+  Tools:
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_default_plugins/Select
+    - Class: rviz_default_plugins/Measure
+    - Class: rviz_default_plugins/SetInitialPose
+      Topic:
+        Value: /initialpose
+  Views:
+    Current:
+      Class: rviz_default_plugins/TopDownOrtho
+      Name: 전체 트랙 (위에서)
+      Scale: 70
+      X: 0
+      Y: 0
+      Angle: 0
+    Saved:
+      - Class: rviz_default_plugins/TopDownOrtho
+        Name: 전체 트랙 (위에서)
+        Scale: 70
+        X: 0
+        Y: 0
+        Angle: 0
+      - Class: rviz_default_plugins/ThirdPersonFollower
+        Name: 차 따라가기 (뒤 위)
+        Target Frame: base_link
+        Distance: 3.2
+        Focal Point:
+          X: 0.8
+          Y: 0
+          Z: 0
+        Pitch: 0.75
+        Yaw: 3.1416
+        Near Clip Distance: 0.01
+      - Class: rviz_default_plugins/Orbit
+        Name: 비스듬히 (3D)
+        Target Frame: map
+        Distance: 14
+        Focal Point:
+          X: 0
+          Y: 0
+          Z: 0
+        Pitch: 0.95
+        Yaw: 4.2
+Window Geometry:
+  Height: 960
+  Width: 1600
+  Displays:
+    collapsed: false
+  Views:
+    collapsed: false
