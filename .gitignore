@@ -3,7 +3,10 @@ install/
 log/
 __pycache__/
 **/__pycache__/
-maps/
+maps/*
+!maps/real/
+maps/real/*
+!maps/real/.gitkeep
 bags/
 test/plansim/dbg*.py
 test/plansim/bad_qp.pkl
